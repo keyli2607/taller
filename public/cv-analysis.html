@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Análisis de Currículos — Municipalidad de Yau</title>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/cv-analysis.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="container">
+      <div class="header-inner">
+        <div class="logo">
+          <div class="logo-seal">🏛️</div>
+          <div>
+            <div class="logo-title">Municipalidad de Yau</div>
+            <div class="logo-sub">Sistema de gestión institucional</div>
+          </div>
+        </div>
+        <div class="header-actions">
+          <div class="status-pill">
+            <span class="pulse-dot"></span>
+            ML · ACTIVO
+          </div>
+          <a href="/" class="btn-dashboard">🗂️ Trámites</a>
+          <a href="/dashboard.html" class="btn-dashboard">📊 Dashboard</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <div class="hero-eyebrow">⚙️ MÓDULO DE RRHH</div>
+          <h1 class="hero-title">Selección <span>automática</span><br>de currículos</h1>
+          <p class="hero-desc">
+            Extraiga keywords del puesto, suba los CVs de los postulantes
+            y obtenga un ranking de candidatos basado en análisis semántico.
+          </p>
+        </div>
+        <div class="stats-panel">
+          <div class="stat-item">
+            <div class="stat-number" id="statTotal">0</div>
+            <div class="stat-label">Currículos analizados</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number" id="statRec">0</div>
+            <div class="stat-label">Candidatos recomendados</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number" id="statAvg">—</div>
+            <div class="stat-label">Puntaje promedio (%)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTENIDO -->
+  <div class="container">
+    <div class="cv-page-wrap">
+      <div class="main-wrap">
+
+        <!-- COL IZQUIERDA -->
+        <div class="col-left">
+
+          <!-- Puesto -->
+          <div class="card">
+            <div class="card-head">
+              <div class="card-head-icon">💼</div>
+              <h3>Descripción del puesto</h3>
+            </div>
+            <div class="card-body">
+              <div class="form-group">
+                <label>Título del puesto</label>
+                <input type="text" id="puestoTitulo" class="cv-input"
+                       placeholder="Ej: Técnico en Sistemas">
+              </div>
+              <div class="form-group">
+                <label>Descripción y requisitos</label>
+                <textarea id="descripcionPuesto" class="cv-textarea"
+                  placeholder="Ingrese la descripción del puesto, habilidades requeridas, nivel de educación, años de experiencia..."></textarea>
+              </div>
+              <button class="btn-submit" id="btnAnalizar" onclick="analizarPuesto()">
+                🔍 Extraer keywords del puesto
+              </button>
+              <div id="keywordsPuestoContainer"></div>
+            </div>
+          </div>
+
+          <!-- CVs -->
+          <div class="card">
+            <div class="card-head">
+              <div class="card-head-icon">📄</div>
+              <h3>Currículos de postulantes</h3>
+            </div>
+            <div class="card-body">
+              <div class="form-group">
+                <label>Subir archivos (PDF, DOCX, TXT)</label>
+                <div class="file-zone">
+                  <input type="file" id="cvs" multiple accept=".pdf,.docx,.txt">
+                  <div class="file-zone-icon">📂</div>
+                  <p><strong>Haga clic</strong> o arrastre los archivos aquí<br>Se admiten múltiples archivos a la vez</p>
+                </div>
+                <div id="listaCVs" class="file-list"></div>
+              </div>
+              <button class="btn-submit" id="btnCVs" onclick="analizarCVs()" style="margin-top:6px;">
+                🚀 Analizar currículos con ML
+              </button>
+            </div>
+          </div>
+
+        </div><!-- /col-left -->
+
+        <!-- COL DERECHA -->
+        <div class="col-right">
+          <div class="card" id="resultadosCV">
+            <div class="card-head" style="justify-content:space-between;">
+              <div style="display:flex;align-items:center;gap:12px;">
+                <div class="card-head-icon">🏆</div>
+                <h3>Ranking de candidatos</h3>
+              </div>
+              <button class="btn-add" onclick="exportarResultados()">📥 Exportar reporte</button>
+            </div>
+            <div class="card-body">
+              <div id="listaCandidatos" class="candidate-list">
+                <div class="empty-state">
+                  <div class="illo">📋</div>
+                  <p>Los resultados aparecerán aquí una vez que<br>complete los pasos de la izquierda.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div><!-- /col-right -->
+
+      </div><!-- /main-wrap -->
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <p><strong>Municipalidad Provincial de Yau</strong></p>
+      <p>Módulo de Selección Automática de Currículos · Análisis semántico con ML</p>
+    </div>
+  </footer>
+
+  <script src="js/cv-analysis.js"></script>
+</body>
+</html>

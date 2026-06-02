@@ -1,0 +1,251 @@
+/* ================================================
+   cv-analysis.css — Municipalidad de Yau
+   Estilos específicos del módulo de CVs.
+   Depende de css/styles.css (tokens globales).
+   ================================================ */
+
+/* ── ZONA DE CARGA ── */
+.file-zone {
+    border: 2px dashed var(--border);
+    border-radius: var(--radius);
+    padding: 28px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color .2s, background .2s;
+    position: relative;
+}
+.file-zone:hover {
+    border-color: var(--blue);
+    background: rgba(26,75,160,.03);
+}
+.file-zone input[type="file"] {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+    width: 100%;
+    height: 100%;
+}
+.file-zone-icon { font-size: 2rem; margin-bottom: 10px; }
+.file-zone p    { font-size: .82rem; color: var(--muted); line-height: 1.6; }
+.file-zone strong { color: var(--blue); }
+
+.file-list {
+    margin-top: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.file-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 8px 12px;
+    font-size: .8rem;
+    color: var(--text);
+}
+.file-size {
+    margin-left: auto;
+    font-family: var(--mono);
+    font-size: .72rem;
+    color: var(--muted);
+}
+
+/* ── KEYWORDS ── */
+.keywords-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 18px;
+    padding-top: 18px;
+    border-top: 1px dashed var(--border);
+}
+.kw-section-label {
+    width: 100%;
+    font-size: .67rem;
+    font-family: var(--mono);
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+.kw-badge {
+    background: rgba(26,75,160,.08);
+    color: var(--blue);
+    border: 1px solid rgba(26,75,160,.2);
+    padding: 4px 12px;
+    border-radius: 100px;
+    font-size: .73rem;
+    font-weight: 600;
+    font-family: var(--mono);
+}
+
+/* ── INPUT / TEXTAREA ── */
+.cv-input,
+.cv-textarea {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-family: var(--sans);
+    font-size: .88rem;
+    color: var(--text);
+    background: var(--surface);
+    transition: border-color .2s, box-shadow .2s, background .2s;
+    outline: none;
+}
+.cv-textarea { resize: vertical; min-height: 140px; line-height: 1.6; }
+.cv-input:focus,
+.cv-textarea:focus {
+    border-color: var(--blue);
+    background: var(--white);
+    box-shadow: 0 0 0 3px rgba(26,75,160,.08);
+}
+
+/* ── LISTA DE CANDIDATOS ── */
+.candidate-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.candidate-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    display: grid;
+    grid-template-columns: 38px 1fr auto;
+    gap: 14px;
+    align-items: center;
+    transition: box-shadow .2s, border-color .2s, transform .2s;
+    animation: fadeUp .4s ease both;
+}
+.candidate-card:hover {
+    box-shadow: var(--shadow);
+    border-color: var(--blue);
+    transform: translateX(4px);
+}
+.candidate-card.recomendado    { border-left: 4px solid var(--green); }
+.candidate-card.no-recomendado { border-left: 4px solid var(--border); }
+
+/* Número de ranking */
+.rank-num {
+    width: 36px; height: 36px;
+    background: var(--navy);
+    color: rgba(255,255,255,.45);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--mono);
+    font-size: .8rem;
+    font-weight: 600;
+    flex-shrink: 0;
+}
+.candidate-card.recomendado .rank-num { background: var(--green); color: var(--white); }
+.candidate-card:first-child .rank-num { background: var(--accent); color: var(--navy); }
+
+/* Info del candidato */
+.c-name {
+    font-size: .92rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 6px;
+}
+.c-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+}
+.meta-tag {
+    font-size: .7rem;
+    font-family: var(--mono);
+    padding: 3px 9px;
+    border-radius: 100px;
+    font-weight: 500;
+    background: var(--white);
+    border: 1px solid var(--border);
+    color: var(--muted);
+}
+.meta-tag.found {
+    background: rgba(26,75,160,.07);
+    border-color: rgba(26,75,160,.2);
+    color: var(--blue);
+}
+.meta-tag.exp {
+    background: rgba(240,165,0,.1);
+    border-color: rgba(240,165,0,.3);
+    color: #7A5800;
+}
+
+/* Puntaje */
+.score-col {
+    text-align: right;
+    min-width: 90px;
+}
+.score-val {
+    font-family: var(--mono);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1;
+}
+.score-val small { font-size: .75rem; color: var(--muted); }
+.score-bar {
+    margin-top: 6px;
+    height: 5px;
+    background: var(--border);
+    border-radius: 3px;
+    overflow: hidden;
+}
+.score-fill {
+    height: 100%;
+    border-radius: 3px;
+    background: linear-gradient(90deg, var(--blue), var(--navy));
+    transition: width .7s cubic-bezier(.34,1.56,.64,1);
+}
+.candidate-card.recomendado .score-fill {
+    background: linear-gradient(90deg, var(--green), #0f6e56);
+}
+.badge-rec {
+    display: inline-block;
+    margin-top: 5px;
+    font-size: .65rem;
+    font-family: var(--mono);
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    background: rgba(29,184,127,.1);
+    color: var(--green);
+    border: 1px solid rgba(29,184,127,.25);
+    padding: 2px 8px;
+    border-radius: 100px;
+}
+
+/* ── SPINNER ── */
+.spinner {
+    display: inline-block;
+    width: 14px; height: 14px;
+    border: 2px solid rgba(255,255,255,.35);
+    border-top-color: var(--white);
+    border-radius: 50%;
+    animation: spin .6s linear infinite;
+    flex-shrink: 0;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── EMPTY STATE ── */
+.empty-state {
+    text-align: center;
+    padding: 48px 20px;
+    color: var(--muted);
+}
+.empty-state .illo { font-size: 2.5rem; margin-bottom: 12px; }
+.empty-state p { font-size: .85rem; line-height: 1.6; }
+
+/* ── PAGE WRAP ── */
+.cv-page-wrap { padding: 40px 0 80px; }

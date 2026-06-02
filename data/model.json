@@ -1,0 +1,46 @@
+{
+  "tiposUnicos": [
+    "Solicitud de Terreno",
+    "Certificado de posesión",
+    "Registro de Defunción",
+    "Registro de Nacimiento",
+    "Queja Vecinal",
+    "Licencia de Construcción",
+    "Licencia de Funcionamiento"
+  ],
+  "funcionariosUnicos": [
+    "María López",
+    "Ana Gómez",
+    "Carlos Ruiz",
+    "José Pérez",
+    "Laura Torres"
+  ],
+  "prioridadesUnicas": [
+    "Media",
+    "Alta",
+    "Crítica"
+  ],
+  "reglas": {
+    "tiposPrioritarios": [
+      "Licencia de Construcción",
+      "Queja Vecinal",
+      "Licencia de Funcionamiento"
+    ],
+    "umbralDiasCritico": 40,
+    "umbralDiasAlto": 25,
+    "pesoAdultoMayor": 2,
+    "pesoDiscapacidad": 2,
+    "pesoSinPlazoLegal": 1.5,
+    "pesoMuchosDocumentos": 10,
+    "pesosTipo": {
+      "Licencia de Construcción": 2,
+      "Queja Vecinal": 2,
+      "Licencia de Funcionamiento": 1.5,
+      "Solicitud de Terreno": 1,
+      "Registro de Nacimiento": 0.5,
+      "Registro de Defunción": 0.5,
+      "Certificado de posesión": 0.5
+    }
+  },
+  "version": "1.0.0"
+}

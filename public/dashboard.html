@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard — Municipalidad de Yau</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/moment@2.29.4/moment.min.js"></script>
+</head>
+<body>
+
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-seal">🏛️</div>
+            <div class="brand-text">
+                <div class="brand-name">Mun. Yau</div>
+                <div class="brand-sub">Sistema ML</div>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <div class="nav-section-label">NAVEGACIÓN</div>
+            <a href="/" class="nav-item">
+                <span class="nav-icon">📋</span>
+                <span class="nav-label">Gestión de Trámites</span>
+            </a>
+            <a href="/dashboard.html" class="nav-item active">
+                <span class="nav-icon">📊</span>
+                <span class="nav-label">Dashboard</span>
+            </a>
+            <a href="#" class="nav-item" id="refreshBtn">
+                <span class="nav-icon">🔄</span>
+                <span class="nav-label">Actualizar Datos</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="sys-status">
+                <span class="pulse-dot"></span>
+                <span class="nav-label">Sistema Activo</span>
+            </div>
+        </div>
+    </aside>
+
+    <!-- ===== MAIN ===== -->
+    <div class="main-content">
+
+        <!-- Top bar -->
+        <div class="topbar">
+            <div class="topbar-left">
+                <button class="sidebar-toggle" id="sidebarToggle">☰</button>
+                <div>
+                    <div class="page-title">Dashboard Administrativo</div>
+                    <div class="page-breadcrumb">Municipalidad de Yau · Gestión ML</div>
+                </div>
+            </div>
+            <div class="topbar-right">
+                <div class="datetime-pill" id="currentDateTime">--/--/---- | --:--:--</div>
+            </div>
+        </div>
+
+        <!-- ===== KPI CARDS ===== -->
+        <div class="kpi-grid">
+            <div class="kpi-card" style="--accent-clr:#1A4BA0">
+                <div class="kpi-top">
+                    <div class="kpi-icon" style="background:rgba(26,75,160,.12);color:#1A4BA0">📄</div>
+                    <div class="kpi-trend-badge positive" id="trendTramites">+12%</div>
+                </div>
+                <div class="kpi-value" id="totalTramites">0</div>
+                <div class="kpi-label">Total Trámites</div>
+                <div class="kpi-sub">vs mes anterior</div>
+            </div>
+            <div class="kpi-card" style="--accent-clr:#E07B39">
+                <div class="kpi-top">
+                    <div class="kpi-icon" style="background:rgba(224,123,57,.12);color:#E07B39">⏱️</div>
+                    <div class="kpi-trend-badge negative" id="trendTiempo">-23%</div>
+                </div>
+                <div class="kpi-value" id="tiempoPromedio">0 <span class="kpi-unit">días</span></div>
+                <div class="kpi-label">Tiempo Promedio</div>
+                <div class="kpi-sub">vs mes anterior</div>
+            </div>
+            <div class="kpi-card" style="--accent-clr:#1DB87F">
+                <div class="kpi-top">
+                    <div class="kpi-icon" style="background:rgba(29,184,127,.12);color:#1DB87F">🎯</div>
+                    <div class="kpi-trend-badge positive">+2%</div>
+                </div>
+                <div class="kpi-value" id="precisionML">95<span class="kpi-unit">%</span></div>
+                <div class="kpi-label">Precisión ML</div>
+                <div class="kpi-sub">vs modelo anterior</div>
+            </div>
+            <div class="kpi-card" style="--accent-clr:#F0A500">
+                <div class="kpi-top">
+                    <div class="kpi-icon" style="background:rgba(240,165,0,.12);color:#F0A500">✅</div>
+                    <div class="kpi-trend-badge positive">+5%</div>
+                </div>
+                <div class="kpi-value" id="satisfaccion">87<span class="kpi-unit">%</span></div>
+                <div class="kpi-label">Satisfacción</div>
+                <div class="kpi-sub">este mes</div>
+            </div>
+        </div>
+
+        <!-- ===== CHARTS ROW 1 ===== -->
+        <div class="charts-row two-col">
+            <div class="chart-card">
+                <div class="chart-head">
+                    <div class="chart-head-left">
+                        <div class="chart-title">Distribución por Prioridad</div>
+                        <div class="chart-sub">Clasificación del modelo ML</div>
+                    </div>
+                    <select id="periodoPrioridad" class="chart-select">
+                        <option value="dia">Último día</option>
+                        <option value="semana">Última semana</option>
+                        <option value="mes" selected>Último mes</option>
+                        <option value="trimestre">Último trimestre</option>
+                    </select>
+                </div>
+                <div class="chart-body">
+                    <canvas id="chartPrioridades"></canvas>
+                </div>
+                <div class="donut-legend" id="statsPrioridades"></div>
+            </div>
+
+            <div class="chart-card">
+                <div class="chart-head">
+                    <div class="chart-head-left">
+                        <div class="chart-title">Tipos de Trámite Frecuentes</div>
+                        <div class="chart-sub">Top 5 categorías</div>
+                    </div>
+                    <select id="periodoTipos" class="chart-select">
+                        <option value="semana">Última semana</option>
+                        <option value="mes" selected>Último mes</option>
+                        <option value="trimestre">Último trimestre</option>
+                    </select>
+                </div>
+                <div class="chart-body">
+                    <canvas id="chartTipos"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== CHART TENDENCIA ===== -->
+        <div class="chart-card">
+            <div class="chart-head">
+                <div class="chart-head-left">
+                    <div class="chart-title">Tendencia de Trámites</div>
+                    <div class="chart-sub">Últimos 30 días por prioridad</div>
+                </div>
+                <div class="filter-tabs">
+                    <button class="filter-btn active" data-filter="todos">Todos</button>
+                    <button class="filter-btn" data-filter="critica">Crítica</button>
+                    <button class="filter-btn" data-filter="alta">Alta</button>
+                    <button class="filter-btn" data-filter="media">Media</button>
+                </div>
+            </div>
+            <div class="chart-body tall">
+                <canvas id="chartTendencia"></canvas>
+            </div>
+        </div>
+
+        <!-- ===== CHARTS ROW 2 ===== -->
+        <div class="charts-row two-col">
+            <div class="chart-card">
+                <div class="chart-head">
+                    <div class="chart-head-left">
+                        <div class="chart-title">Rendimiento por Funcionario</div>
+                        <div class="chart-sub">Trámites procesados</div>
+                    </div>
+                </div>
+                <div class="chart-body">
+                    <canvas id="chartFuncionarios"></canvas>
+                </div>
+            </div>
+            <div class="chart-card">
+                <div class="chart-head">
+                    <div class="chart-head-left">
+                        <div class="chart-title">Tiempos de Resolución</div>
+                        <div class="chart-sub">Promedio por prioridad (días)</div>
+                    </div>
+                </div>
+                <div class="chart-body">
+                    <canvas id="chartTiempos"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== METRICS TABLE ===== -->
+        <div class="section-card">
+            <div class="section-head">
+                <div class="chart-title">Métricas Detalladas</div>
+                <div class="chart-sub">Cumplimiento de objetivos</div>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Métrica</th>
+                            <th>Valor Actual</th>
+                            <th>Meta</th>
+                            <th>Cumplimiento</th>
+                            <th>Tendencia</th>
+                        </tr>
+                    </thead>
+                    <tbody id="metricsTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ===== ALERTS ===== -->
+        <div class="section-card">
+            <div class="section-head">
+                <div class="chart-title">Alertas del Sistema</div>
+                <div class="chart-sub">Notificaciones activas</div>
+            </div>
+            <div class="alerts-list" id="alertsContainer">
+                <div class="alert-row info">
+                    <span class="alert-ico">ℹ️</span>
+                    <div class="alert-body">
+                        <strong>Modelo ML funcionando correctamente</strong>
+                        <p>Precisión actual: 95%</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== SECCIÓN DE REENTRENAMIENTO ML ===== -->
+        <div class="section-card">
+            <div class="section-head">
+                <div class="chart-title">🤖 Entrenamiento del Modelo ML</div>
+                <div class="chart-sub">Optimización continua con nuevos datos</div>
+            </div>
+            <div style="padding: 20px;">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-bottom: 24px;">
+                    <div style="background: var(--surface); border-radius: var(--radius); padding: 16px;">
+                        <div style="font-size: 0.75rem; color: var(--muted);">Precisión Actual</div>
+                        <div style="font-size: 1.8rem; font-weight: 800; font-family: var(--mono);" id="precisionActual">95%</div>
+                        <div style="font-size: 0.7rem; color: var(--muted);" id="precisionTrend">Estable</div>
+                    </div>
+                    <div style="background: var(--surface); border-radius: var(--radius); padding: 16px;">
+                        <div style="font-size: 0.75rem; color: var(--muted);">Feedback Recibido</div>
+                        <div style="font-size: 1.8rem; font-weight: 800; font-family: var(--mono);" id="totalFeedback">0</div>
+                        <div style="font-size: 0.7rem; color: var(--muted);">Correcciones de usuarios</div>
+                    </div>
+                    <div style="background: var(--surface); border-radius: var(--radius); padding: 16px;">
+                        <div style="font-size: 0.75rem; color: var(--muted);">Último Entrenamiento</div>
+                        <div style="font-size: 1rem; font-weight: 600; font-family: var(--mono);" id="ultimoEntrenamiento">-</div>
+                        <div style="font-size: 0.7rem; color: var(--muted);" id="diasDesdeEntreno">-</div>
+                    </div>
+                </div>
+                
+                <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px;">
+                    <button class="btn-retrain" onclick="reentrenarModelo()" style="background: var(--blue); color: white; border: none; padding: 10px 20px; border-radius: 100px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 8px;">
+                        🔄 Reentrenar Modelo Ahora
+                    </button>
+                    <button class="btn-auto-retrain" onclick="configurarAutoReentrenamiento()" style="background: var(--navy); color: white; border: none; padding: 10px 20px; border-radius: 100px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 8px;">
+                        ⚙️ Configurar Auto-Reentrenamiento
+                    </button>
+                </div>
+                
+                <div id="retrainStatus" style="padding: 12px; border-radius: var(--radius); background: var(--surface); font-size: 0.8rem; margin-bottom: 20px; display: none;"></div>
+                
+                <div style="border-top: 1px solid var(--border); padding-top: 20px;">
+                    <div style="font-weight: 600; margin-bottom: 16px;">Correcciones por Prioridad</div>
+                    <div style="display: flex; flex-direction: column; gap: 12px;">
+                        <div style="display: flex; align-items: center; gap: 12px;">
+                            <span style="min-width: 60px; font-size: 0.8rem;">Media →</span>
+                            <div style="flex: 1; height: 28px; background: var(--border); border-radius: 14px; overflow: hidden;">
+                                <div id="feedbackMediaBar" style="height: 100%; background: var(--green); width: 0%; display: flex; align-items: center; justify-content: flex-end; padding-right: 10px; color: white; font-size: 0.7rem;"></div>
+                            </div>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 12px;">
+                            <span style="min-width: 60px; font-size: 0.8rem;">Alta →</span>
+                            <div style="flex: 1; height: 28px; background: var(--border); border-radius: 14px; overflow: hidden;">
+                                <div id="feedbackAltaBar" style="height: 100%; background: var(--orange); width: 0%; display: flex; align-items: center; justify-content: flex-end; padding-right: 10px; color: white; font-size: 0.7rem;"></div>
+                            </div>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 12px;">
+                            <span style="min-width: 60px; font-size: 0.8rem;">Crítica →</span>
+                            <div style="flex: 1; height: 28px; background: var(--border); border-radius: 14px; overflow: hidden;">
+                                <div id="feedbackCriticaBar" style="height: 100%; background: var(--red); width: 0%; display: flex; align-items: center; justify-content: flex-end; padding-right: 10px; color: white; font-size: 0.7rem;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div><!-- /main-content -->
+
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

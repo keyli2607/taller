@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Municipalidad de Yau — Sistema de Priorización ML</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <!-- ===== HEADER ===== -->
+    <header class="header">
+        <div class="container">
+            <div class="header-inner">
+                <div class="logo">
+                    <div class="logo-seal">🏛️</div>
+                    <div>
+                        <div class="logo-title">Municipalidad de Yau</div>
+                        <div class="logo-sub">Sistema de Priorización · Machine Learning</div>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <a href="/cv-analysis.html" class="btn-dashboard" style="background: linear-gradient(135deg, #1DB87F, #14804A);">📄 Análisis de CVs</a>
+                    <a href="/dashboard.html" class="btn-dashboard">📊 Dashboard</a>
+                    <!-- Ícono de notificaciones -->
+                <div class="notificaciones-icon" id="notificacionesIcon" style="position: relative; cursor: pointer;">
+                    <span style="font-size: 1.2rem;">🔔</span>
+                    <span id="notificacionesBadge" style="
+        position: absolute;
+        top: -8px;
+        right: -10px;
+        background: #D94040;
+        color: white;
+        border-radius: 50%;
+        width: 18px;
+        height: 18px;
+        font-size: 0.65rem;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+    ">0</span>
+</div>
+                    <div class="status-pill">
+                        <span class="pulse-dot"></span>
+                        Sistema Activo
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== CONTENEDOR DE NOTIFICACIONES FLOTANTES ===== -->
+    <div id="notificacionesContainer" style="
+        position: fixed;
+        bottom: 20px;
+        left: 20px;
+        width: 380px;
+        max-height: 500px;
+        overflow-y: auto;
+        z-index: 998;
+    "></div>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-grid">
+                <div>
+                    <div class="hero-eyebrow">✦ Gestión Inteligente de Trámites</div>
+                    <h2 class="hero-title">
+                        Optimización con<br>
+                        <span>Inteligencia Artificial</span>
+                    </h2>
+                    <p class="hero-desc">
+                        Priorizamos la atención ciudadana mediante machine learning, reduciendo tiempos de espera y mejorando la transparencia del proceso.
+                    </p>
+                </div>
+                <div class="stats-panel">
+                    <div class="stat-item">
+                        <div class="stat-number" id="totalTramites">0</div>
+                        <div class="stat-label">Trámites Procesados</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" id="precisionModelo">95%</div>
+                        <div class="stat-label">Precisión del Modelo</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">60%</div>
+                        <div class="stat-label">Reducción de Tiempos</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== MAIN ===== -->
+    <div class="container">
+        <div class="main-wrap">
+
+            <!-- Formulario -->
+            <div class="col-left">
+                <div class="card">
+                    <div class="card-head">
+                        <div class="card-head-icon">📝</div>
+                        <h3>Nuevo Trámite</h3>
+                    </div>
+                    <div class="card-body">
+                        <form id="predictionForm">
+
+                            <div class="form-section">
+                                <div class="form-section-label">Información del Trámite</div>
+                                <div class="form-group">
+                                    <label for="tipo_tramite">Tipo de Trámite *</label>
+                                    <select id="tipo_tramite" required>
+                                        <option value="">Seleccionar tipo...</option>
+                                        <option value="Licencia de Construcción">Licencia de Construcción</option>
+                                        <option value="Registro de Nacimiento">Registro de Nacimiento</option>
+                                        <option value="Queja Vecinal">Queja Vecinal</option>
+                                        <option value="Certificado de posesión">Certificado de Posesión</option>
+                                        <option value="Licencia de Funcionamiento">Licencia de Funcionamiento</option>
+                                        <option value="Solicitud de Terreno">Solicitud de Terreno</option>
+                                        <option value="Registro de Defunción">Registro de Defunción</option>
+                                    </select>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="dias_espera">Días en Espera</label>
+                                        <input type="number" id="dias_espera" value="1" min="1" max="90">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="num_documentos">Docs. Adjuntos</label>
+                                        <input type="number" id="num_documentos" value="1" min="1" max="20">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- ===== NUEVA SECCIÓN: SUBIDA DE DOCUMENTOS ===== -->
+                            <div class="form-section">
+                                <div class="form-section-label">📎 Documentos Adjuntos</div>
+                                <div class="form-group">
+                                    <label for="documentos">Subir documentos (PDF, imágenes, Word)</label>
+                                    <input type="file" id="documentos" multiple accept=".pdf,.jpg,.jpeg,.png,.docx">
+                                    <div id="listaDocumentos" class="file-list" style="margin-top: 12px;"></div>
+                                    <div class="form-hint">Los documentos serán procesados automáticamente con OCR</div>
+                                </div>
+                            </div>
+
+                            <div class="form-section">
+                                <div class="form-section-label">Condición del Solicitante</div>
+                                <div class="checks-grid">
+                                    <label class="check-item">
+                                        <input type="checkbox" id="adulto_mayor">
+                                        <span>Adulto Mayor</span>
+                                    </label>
+                                    <label class="check-item">
+                                        <input type="checkbox" id="discapacidad">
+                                        <span>Discapacidad</span>
+                                    </label>
+                                    <label class="check-item">
+                                        <input type="checkbox" id="cumple_plazo">
+                                        <span>Cumple Plazo</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="form-section">
+                                <div class="form-section-label">Asignación</div>
+                                <div class="form-group">
+                                    <label for="funcionario">Funcionario Asignado</label>
+                                    <select id="funcionario">
+                                        <option value="Ana Gómez">Ana Gómez</option>
+                                        <option value="Carlos Ruiz">Carlos Ruiz</option>
+                                        <option value="María López">María López</option>
+                                        <option value="José Pérez">José Pérez</option>
+                                        <option value="Laura Torres">Laura Torres</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn-submit">
+                                <span>🔍</span> Analizar Prioridad
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Resultado -->
+            <div class="col-right">
+                <div class="card" id="resultadosCard" style="display:none;">
+                    <div class="card-head">
+                        <div class="card-head-icon">🎯</div>
+                        <h3>Resultado de Priorización</h3>
+                    </div>
+                    <div class="card-body">
+                        <div id="resultadoContenido"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cola de trámites -->
+            <div class="card table-card full-col">
+                <div class="card-head">
+                    <div class="card-head-icon">📋</div>
+                    <h3>Cola de Trámites Priorizados</h3>
+                    <button class="btn-add" id="agregarEjemploBtn">+ Agregar Ejemplo</button>
+                </div>
+                <div class="card-body" style="padding:0;">
+                    <div class="table-wrap">
+                        <table id="tablaTramites">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Tipo</th>
+                                    <th>Días</th>
+                                    <th>Docs</th>
+                                    <th>Prioridad</th>
+                                    <th>Estado</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tablaTramitesBody">
+                                <tr class="empty-row">
+                                    <td colspan="7">No hay trámites registrados aún</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </div><!-- /main-wrap -->
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <p><strong>Municipalidad Provincial de Yau</strong> — Sistema Automatizado de Gestión Documental con Machine Learning</p>
+        <p>© 2024 · Todos los derechos reservados</p>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <!-- Sistema de notificaciones -->
+<div id="toastContainer" style="
+    position: fixed;
+    top: 80px;
+    right: 20px;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+"></div>
+
+<script src="js/notificaciones.js"></script>
+</body>
+</html>

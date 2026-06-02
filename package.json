@@ -1,0 +1,19 @@
+{
+  "name": "municipalidad-yau-ml",
+  "version": "1.0.0",
+  "description": "Sistema de priorización de trámites con Machine Learning",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "install-all": "npm install"
+  },
+  "dependencies": {
+    "@tensorflow/tfjs-node": "^4.15.0",
+    "body-parser": "^1.20.2",
+    "chart.js": "^4.5.1",
+    "cors": "^2.8.5",
+    "express": "^4.18.2",
+    "moment": "^2.30.1",
+    "socket.io": "^4.5.4"
+  }
+}

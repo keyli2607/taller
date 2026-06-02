@@ -1,0 +1,62 @@
+[
+  {
+    "id": 1780099105419,
+    "tipo": "info",
+    "titulo": "Trámite de Registro de Defunción Registrado",
+    "mensaje": "Prioridad: Media | Tiempo estimado: 7-10 días",
+    "timestamp": "29/5/2026, 6:58:25 p. m.",
+    "leido": false,
+    "prioridad": "Media"
+  },
+  {
+    "id": 1780099105044,
+    "tipo": "success",
+    "titulo": "📋 Nuevo trámite - Prioridad Media",
+    "mensaje": "Registro de Defunción | Tiempo estimado: 7-10 días | Funcionario: José Pérez",
+    "timestamp": "29/5/2026, 6:58:25 p. m.",
+    "leido": false,
+    "tramite": "Registro de Defunción",
+    "prioridad": "Media",
+    "funcionario": "José Pérez"
+  },
+  {
+    "id": 1780094732522,
+    "tipo": "warning",
+    "titulo": "Trámite de Registro de Defunción Registrado",
+    "mensaje": "Prioridad: Alta | Tiempo estimado: 3-5 días",
+    "timestamp": "29/5/2026, 5:45:32 p. m.",
+    "leido": false,
+    "prioridad": "Alta"
+  },
+  {
+    "id": 1780094731906,
+    "tipo": "warning",
+    "titulo": "📋 Nuevo trámite - Prioridad Alta",
+    "mensaje": "Registro de Defunción | Tiempo estimado: 3-5 días | Funcionario: María López",
+    "timestamp": "29/5/2026, 5:45:31 p. m.",
+    "leido": false,
+    "tramite": "Registro de Defunción",
+    "prioridad": "Alta",
+    "funcionario": "María López"
+  },
+  {
+    "id": 1780094319254,
+    "tipo": "error",
+    "titulo": "Trámite de Queja Vecinal Registrado",
+    "mensaje": "Prioridad: Crítica | Tiempo estimado: 24 horas",
+    "timestamp": "29/5/2026, 5:38:39 p. m.",
+    "leido": false,
+    "prioridad": "Crítica"
+  },
+  {
+    "id": 1780094319127,
+    "tipo": "error",
+    "titulo": "📋 Nuevo trámite - Prioridad Crítica",
+    "mensaje": "Queja Vecinal | Tiempo estimado: 24 horas | Funcionario: Ana Gómez",
+    "timestamp": "29/5/2026, 5:38:39 p. m.",
+    "leido": false,
+    "tramite": "Queja Vecinal",
+    "prioridad": "Crítica",
+    "funcionario": "Ana Gómez"
+  }
+]
